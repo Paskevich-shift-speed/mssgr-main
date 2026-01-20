@@ -1,0 +1,48 @@
+{% extends 'chat/base.html' %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-12 col-lg-8">
+        <div class="card-soft bg-white p-3 p-md-4">
+            <div class="d-flex align-items-center justify-content-between gap-2 mb-3">
+                <div>
+                    <div class="h5 mb-1">Результаты поиска</div>
+                    <div class="text-secondary small">Запрос: <span class="fw-semibold">{{ query }}</span></div>
+                </div>
+                <a class="btn btn-outline-primary btn-sm" href="{% url 'index' %}">Назад</a>
+            </div>
+
+            {% if users %}
+                <div class="vstack gap-2">
+                    {% for u in users %}
+                        <a class="conversation-item border text-decoration-none text-dark d-flex align-items-center gap-2"
+                           href="{% url 'conversation' u.id %}">
+                            {% if u.profile and u.profile.avatar %}
+                                <img src="{{ u.profile.avatar.url }}" 
+                                     alt="{{ u.username }}" 
+                                     class="rounded-circle"
+                                     style="width:38px;height:38px;object-fit:cover;">
+                            {% else %}
+                                <div class="avatar" style="width: 38px; height: 38px;">
+                                    {{ u.username|first|upper }}
+                                </div>
+                            {% endif %}
+                            <div class="min-w-0">
+                                <div class="fw-semibold text-truncate">{{ u.username }}</div>
+                                <div class="small text-secondary text-truncate">
+                                    {% if u.first_name or u.last_name %}{{ u.first_name }} {{ u.last_name }}{% else %}Профиль{% endif %}
+                                </div>
+                            </div>
+                            <div class="ms-auto small text-secondary">Открыть чат</div>
+                        </a>
+                    {% endfor %}
+                </div>
+            {% else %}
+                <div class="text-center text-secondary py-5">
+                    Ничего не найдено
+                </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}
